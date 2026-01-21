@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BasicCard.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-alina_group</a> &gt; <a href="index.source.html" class="el_package">sanguine.model</a> &gt; <span class="el_source">BasicCard.java</span></div><h1>BasicCard.java</h1><pre class="source lang-java linenums">package sanguine.model;
+
+/**
+ * Initializes a card using the Card interface.
+ * Holds the name, value, cost, influence grid (using true for a square of influence
+ * and false for squares where the card does not have influence),
+ * and the color of the player that owns it.
+ * It also holds the row and column of the board that the card has been placed in,
+ * in order to calculate influence later on.
+ */
+public class BasicCard implements Card {
+  private final String name;
+  private final int value;
+  private final int cost;
+  private final boolean[][] influence;
+  private final PlayerColor playerColor;
+
+  private int cellRow;
+  private int cellCol;
+
+  /**
+   * Public constructor for a card. Constructed in the DeckBuilder class.
+   *
+   * @param name        holds the name of a card.
+   * @param cost        holds the cost of a card (how many pawns it needs to be placed).
+   * @param value       holds the value of a card (how many points it gives).
+   * @param influence   holds the influence grid as booleans as described above.
+   * @param playerColor holds the color of the player who owns the card.
+   */
+  public BasicCard(String name, int cost, int value, boolean[][] influence,
+<span class="fc" id="L31">                   PlayerColor playerColor) {</span>
+    // Makes sure inputs are all valid and usable.
+<span class="fc bfc" id="L33" title="All 6 branches covered.">    if (cost &lt; 0 || value &lt; 0 || name == null) {</span>
+<span class="fc" id="L34">      throw new IllegalArgumentException(&quot;Invalid arguments for card creation.&quot;);</span>
+    }
+<span class="fc bfc" id="L36" title="All 6 branches covered.">    if (influence == null || influence.length != 5 || influence[0].length != 5) {</span>
+<span class="fc" id="L37">      throw new IllegalArgumentException(&quot;Invalid influence grid given.&quot;);</span>
+    }
+
+    //Passes in inputs into the attributes of the class.
+<span class="fc" id="L41">    this.name = name;</span>
+<span class="fc" id="L42">    this.value = value;</span>
+<span class="fc" id="L43">    this.cost = cost;</span>
+<span class="fc" id="L44">    this.playerColor = playerColor;</span>
+<span class="fc" id="L45">    this.influence = new boolean[5][5];</span>
+<span class="fc bfc" id="L46" title="All 2 branches covered.">    for (int i = 0; i &lt; 5; i++) {</span>
+<span class="fc bfc" id="L47" title="All 2 branches covered.">      for (int j = 0; j &lt; 5; j++) {</span>
+<span class="fc" id="L48">        this.influence[i][j] = influence[i][j];</span>
+      }
+    }
+
+<span class="fc" id="L52">  }</span>
+
+  @Override
+  public String getName() {
+<span class="fc" id="L56">    return name;</span>
+  }
+
+  @Override
+  public int getValue() {
+<span class="fc" id="L61">    return value;</span>
+  }
+
+  @Override
+  public int getCost() {
+<span class="fc" id="L66">    return cost;</span>
+  }
+
+  @Override
+  public boolean[][] getInfluence() {
+<span class="fc" id="L71">    return influence;</span>
+  }
+
+  @Override
+  public PlayerColor getColor() {
+<span class="fc" id="L76">    return playerColor;</span>
+  }
+
+  @Override
+  public boolean hasInfluence(int row, int col) {
+    //The middle of the influence grid will always be (2, 2).
+    //CellRow and cellCol hold the current location of the card on the larger board.
+    //In subtracting 2 from the cell values, we get an int that will bring the given row
+    // and col to its equivalent on the influence grid in relation to the card.
+    //EX: if we need to find if the card has influence on (3,1) and the cell value is (3,2),
+    // r and c will equal -1 and 0.
+    // Adding those to row and col will get you (2,1), which is directly above (2,2)
+    // on the influence grid, giving the correct relational value.
+<span class="nc" id="L89">    int r = 2 - cellRow;</span>
+<span class="nc" id="L90">    int c = 2 - cellCol;</span>
+<span class="nc bnc" id="L91" title="All 8 branches missed.">    if (row + r &lt; 0 || col + c &lt; 0 || row + r &gt; 4 || col + c &gt; 4) {</span>
+<span class="nc" id="L92">      return false;</span>
+    }
+<span class="nc" id="L94">    return influence[row + r][col + c];</span>
+  }
+
+  @Override
+  public void cardPlace(int row, int col) {
+<span class="nc" id="L99">    cellRow = row;</span>
+<span class="nc" id="L100">    cellCol = col;</span>
+<span class="nc" id="L101">  }</span>
+
+  @Override
+  public String toString() {
+<span class="fc" id="L105">    StringBuilder cardState = new StringBuilder();</span>
+    // First line is always the name, cost, and value.
+<span class="fc" id="L107">    cardState.append(name + &quot; &quot; + cost + &quot; &quot; + value + &quot;\n&quot;);</span>
+    // Turns boolean influence grid back into String grid.
+<span class="fc bfc" id="L109" title="All 2 branches covered.">    for (int i = 0; i &lt; 5; i++) {</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">      for (int j = 0; j &lt; 5; j++) {</span>
+<span class="fc bfc" id="L111" title="All 4 branches covered.">        if (i == 2 &amp;&amp; j == 2) {</span>
+<span class="fc" id="L112">          cardState.append(&quot;C&quot;);</span>
+        } else {
+<span class="fc bfc" id="L114" title="All 2 branches covered.">          if (influence[i][j]) {</span>
+<span class="fc" id="L115">            cardState.append(&quot;I&quot;);</span>
+          } else {
+<span class="fc" id="L117">            cardState.append(&quot;X&quot;);</span>
+          }
+        }
+      }
+<span class="fc bfc" id="L121" title="All 2 branches covered.">      if (i &lt; 4) {</span>
+<span class="fc" id="L122">        cardState.append(&quot;\n&quot;);</span>
+      }
+    }
+<span class="fc" id="L125">    return cardState.toString();</span>
+  }
+
+  @Override
+  public String toBoardString() {
+<span class="nc" id="L130">    return name + &quot; &quot; + value;</span>
+  }
+
+  @Override
+  public boolean[][] toBlue() {
+    // Cleverly titled inbluence grid holds the influence of the blue version of the card.
+<span class="fc" id="L136">    boolean[][] inbluence = new boolean[5][5];</span>
+<span class="fc bfc" id="L137" title="All 2 branches covered.">    for (int i = 0; i &lt; 5; i++) {</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">      for (int j = 0; j &lt; 5; j++) {</span>
+<span class="fc" id="L139">        inbluence[i][j] = false;</span>
+      }
+    }
+    // Translates influence grid across the y-axis to make the &quot;inbluence&quot; grid
+<span class="fc bfc" id="L143" title="All 2 branches covered.">    for (int i = 0; i &lt; 5; i++) {</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">      for (int j = 0; j &lt; 5; j++) {</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">        if (influence[i][j]) {</span>
+<span class="fc" id="L146">          inbluence[i][(j - 4) * (-1)] = true;</span>
+        }
+      }
+    }
+<span class="fc" id="L150">    return inbluence;</span>
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BasicCell.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-alina_group</a> &gt; <a href="index.source.html" class="el_package">sanguine.model</a> &gt; <span class="el_source">BasicCell.java</span></div><h1>BasicCell.java</h1><pre class="source lang-java linenums">package sanguine.model;
+
+/**
+ * Initializes a cell using the Cell interface.
+ * Holds the amount of pawns on the cell, a card that's been placed on the cell if there is one,
+ * and the color of the player that owns the cell if there is one.
+ */
+public class BasicCell implements Cell {
+
+  private int pawns;
+  private PlayerColor playerColor;
+  private Card placedCard;
+
+  /**
+   * Public Constructor for a cell. Cells are created
+   * in createBoard() method in BasicSanguine class.
+   * Sets all values to null or 0 at the start.
+   */
+<span class="nc" id="L19">  public BasicCell() {</span>
+<span class="nc" id="L20">    playerColor = null;</span>
+<span class="nc" id="L21">    placedCard = null;</span>
+<span class="nc" id="L22">    pawns = 0;</span>
+<span class="nc" id="L23">  }</span>
+
+  @Override
+  public boolean hasCard() {
+<span class="nc bnc" id="L27" title="All 2 branches missed.">    return placedCard != null;</span>
+  }
+
+  @Override
+  public Card getCard() {
+<span class="nc" id="L32">    return placedCard;</span>
+  }
+
+  @Override
+  public int getPawns() {
+<span class="nc" id="L37">    return pawns;</span>
+  }
+
+  @Override
+  public PlayerColor getPlayerColor() {
+<span class="nc" id="L42">    return playerColor;</span>
+  }
+
+  @Override
+  public void addPawns(int pawns) {
+    //Checks for invalid inputs.
+<span class="nc bnc" id="L48" title="All 2 branches missed.">    if (pawns &lt; 0) {</span>
+<span class="nc" id="L49">      throw new IllegalArgumentException(&quot;Cannot have negative pawns.&quot;);</span>
+    }
+    //Can only hold up to 3 pawns.
+<span class="nc bnc" id="L52" title="All 2 branches missed.">    if (this.pawns + pawns &gt; 3) {</span>
+<span class="nc" id="L53">      this.pawns = 3;</span>
+    } else {
+<span class="nc" id="L55">      this.pawns += pawns;</span>
+    }
+<span class="nc bnc" id="L57" title="All 2 branches missed.">    if (placedCard != null) {</span>
+<span class="nc" id="L58">      this.pawns = 0;</span>
+    }
+<span class="nc" id="L60">  }</span>
+
+  @Override
+  public void setPlayerColor(PlayerColor color) {
+<span class="nc bnc" id="L64" title="All 2 branches missed.">    if (placedCard == null) {</span>
+<span class="nc" id="L65">      this.playerColor = color;</span>
+    }
+<span class="nc" id="L67">  }</span>
+
+  @Override
+  public void placeCard(Card card) {
+    //Checks for invalid inputs.
+<span class="nc bnc" id="L72" title="All 2 branches missed.">    if (card == null) {</span>
+<span class="nc" id="L73">      throw new IllegalArgumentException(&quot;Invalid card.&quot;);</span>
+    }
+<span class="nc bnc" id="L75" title="All 2 branches missed.">    if (placedCard != null) {</span>
+<span class="nc" id="L76">      throw new IllegalStateException(&quot;Already a card placed.&quot;);</span>
+    }
+<span class="nc bnc" id="L78" title="All 2 branches missed.">    if (card.getColor() == playerColor) {</span>
+<span class="nc" id="L79">      placedCard = card;</span>
+    }
+<span class="nc" id="L81">    pawns = 0;</span>
+<span class="nc" id="L82">  }</span>
+
+  @Override
+  public String toString() {
+<span class="nc bnc" id="L86" title="All 2 branches missed.">    if (hasCard()) {</span>
+      //If card is placed, returns first letter of the color of the card.
+<span class="nc bnc" id="L88" title="All 2 branches missed.">      if (playerColor == PlayerColor.RED) {</span>
+<span class="nc" id="L89">        return &quot;R&quot;;</span>
+      } else {
+<span class="nc" id="L91">        return &quot;B&quot;;</span>
+      }
+    } else {
+      //If no cards in cell, returns amount of pawns or &quot;_&quot; with no pawns.
+<span class="nc bnc" id="L95" title="All 2 branches missed.">      if (pawns != 0) {</span>
+<span class="nc" id="L96">        return Integer.toString(pawns);</span>
+      } else {
+<span class="nc" id="L98">        return &quot;_&quot;;</span>
+      }
+    }
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

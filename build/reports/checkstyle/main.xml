@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="10.23.1">
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/Sanguine.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/mock/ConfigurableMock.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/mock/RecordMethodMock.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/controller/SanguineFinalController.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/controller/SanguineController.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/controller/SanguinePlayerController.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/SanguineModel.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/Humanity.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/PlayerActions.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/BasicSanguine.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/PlayerColor.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/Strategy1.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/Card.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/DeckBuilder.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/BasicCell.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/Strategy3.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/Strategy2.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/ReadOnlySanguineModel.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/HumanPlayer.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/Strategy5.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/Cell.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/BasicCard.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/AbstractAiPlayer.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/model/Strategy4.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/view/ClickHandler.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/view/SanguinePanel.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/view/TextualView.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/view/GuiView.java">
+</file>
+<file name="/Users/Madeye/Desktop/IntelliJ Coding Projects/f25-hw07-groups-group-alina_group/src/main/java/sanguine/view/SanguineFrame.java">
+</file>
+</checkstyle>

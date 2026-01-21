@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="SanguineTester" tests="9" skipped="0" failures="0" errors="0" timestamp="2025-12-06T09:37:19.899Z" hostname="admins-MacBook-Pro.local" time="0.04">
+  <properties/>
+  <testcase name="testInvalidConstructionBigInfluence" classname="SanguineTester" time="0.023"/>
+  <testcase name="testInvalidConstructionBigInfluenceJ" classname="SanguineTester" time="0.001"/>
+  <testcase name="testCardToString" classname="SanguineTester" time="0.012"/>
+  <testcase name="testCardToBlue" classname="SanguineTester" time="0.001"/>
+  <testcase name="testInvalidConstructionLowCost" classname="SanguineTester" time="0.001"/>
+  <testcase name="testInvalidConstructionNoInfluence" classname="SanguineTester" time="0.0"/>
+  <testcase name="testInvalidConstructionNoName" classname="SanguineTester" time="0.001"/>
+  <testcase name="testInvalidConstructionLowValue" classname="SanguineTester" time="0.0"/>
+  <testcase name="testValidConstruction" classname="SanguineTester" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

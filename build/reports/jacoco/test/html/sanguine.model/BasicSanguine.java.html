@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BasicSanguine.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-alina_group</a> &gt; <a href="index.source.html" class="el_package">sanguine.model</a> &gt; <span class="el_source">BasicSanguine.java</span></div><h1>BasicSanguine.java</h1><pre class="source lang-java linenums">package sanguine.model;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Initializes a model of the game Sanguine using the SanguineModel interface.
+ * Holds a blueDeck and a redDeck with each player's deck.
+ * redDrawn and blueDrawn represent the hands of each player (the top n cards).
+ * Holds a gameBoard grid that holds cells.
+ * Boolean is gameOn checks if the game is still going.
+ * current checks the color of the player whose turn it is.
+ * passes holds how many passes in a row there's been (2 or more and the game ends).
+ * redPoints and bluePoints hold the amount of points in each row each player has.
+ */
+public class BasicSanguine implements SanguineModel {
+
+  private List&lt;Card&gt; blueDeck;
+  private List&lt;Card&gt; redDeck;
+  private List&lt;Card&gt; redDrawn;
+  private List&lt;Card&gt; blueDrawn;
+  private boolean isGameOn;
+  private int passes;
+
+  //INVARIANT: board must always be a rectangle grid with same rows and columns.
+  private List&lt;List&lt;Cell&gt;&gt; gameBoard;
+  //INVARIANT: player must always be either red or blue, never null.
+  private PlayerColor current;
+
+  private List&lt;Integer&gt; redPoints;
+  private List&lt;Integer&gt; bluePoints;
+
+  /**
+   * Public Constructor for a model of Sanguine. Constructed in Sanguine Class.
+   *
+   * @param redDeck  the deck for the red player.
+   * @param blueDeck the deck for the blue player.
+   * @param boardRow the height of the board (how many rows).
+   * @param boardCol the length of the board (how many columns).
+   * @param handSize the size of the hand / drawn cards
+   *                 (Must be less than or equal to 1/3 of total hand).
+   * @param shuffle  If the decks should be shuffled or not.
+   */
+  public BasicSanguine(List&lt;Card&gt; redDeck, List&lt;Card&gt; blueDeck, int boardRow,
+<span class="nc" id="L46">                       int boardCol, int handSize, boolean shuffle) {</span>
+    //Initializes on attributes of the model.
+<span class="nc" id="L48">    this.redDeck = new ArrayList&lt;&gt;(redDeck);</span>
+<span class="nc" id="L49">    this.blueDeck = new ArrayList&lt;&gt;(blueDeck);</span>
+<span class="nc" id="L50">    passes = 0;</span>
+<span class="nc" id="L51">    redDrawn = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L52">    blueDrawn = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L53" title="All 2 branches missed.">    for (int i = 0; i &lt; handSize; i++) {</span>
+<span class="nc" id="L54">      blueDrawn.add(this.blueDeck.removeFirst());</span>
+<span class="nc" id="L55">      redDrawn.add(this.redDeck.removeFirst());</span>
+    }
+<span class="nc" id="L57">    gameBoard = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L58" title="All 2 branches missed.">    if (shuffle) {</span>
+      //Shuffles if shuffle is true.
+<span class="nc" id="L60">      Collections.shuffle(redDeck);</span>
+<span class="nc" id="L61">      Collections.shuffle(blueDeck);</span>
+    }
+<span class="nc" id="L63">    gameBoard = createBoard(boardRow, boardCol);</span>
+<span class="nc" id="L64">    redPoints = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L65">    bluePoints = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L66">    isGameOn = true;</span>
+    //Red always starts.
+<span class="nc" id="L68">    current = PlayerColor.RED;</span>
+<span class="nc" id="L69">    calcPoints();</span>
+<span class="nc" id="L70">  }</span>
+
+  /**
+   * Initializer for a readOnly version of the model.
+   *
+   * @param drawn      current drawn cards.
+   * @param current    current player color.
+   * @param gameBoard  current board.
+   * @param redPoints  current points of red player.
+   * @param bluePoints current points of blue player.
+   */
+  public BasicSanguine(List&lt;Card&gt; drawn,
+                       PlayerColor current, List&lt;List&lt;Cell&gt;&gt; gameBoard,
+<span class="nc" id="L83">                       List&lt;Integer&gt; redPoints, List&lt;Integer&gt; bluePoints) {</span>
+<span class="nc" id="L84">    isGameOn = true;</span>
+<span class="nc" id="L85">    this.current = current;</span>
+<span class="nc bnc" id="L86" title="All 2 branches missed.">    if (current == PlayerColor.RED) {</span>
+<span class="nc" id="L87">      redDrawn = new ArrayList&lt;&gt;(drawn);</span>
+    } else {
+<span class="nc" id="L89">      blueDrawn = new ArrayList&lt;&gt;(drawn);</span>
+    }
+<span class="nc" id="L91">    this.gameBoard = new ArrayList&lt;&gt;(gameBoard);</span>
+<span class="nc" id="L92">    this.redPoints = new ArrayList&lt;&gt;(redPoints);</span>
+<span class="nc" id="L93">    this.bluePoints = new ArrayList&lt;&gt;(bluePoints);</span>
+<span class="nc" id="L94">  }</span>
+
+  @Override
+  public List&lt;List&lt;Cell&gt;&gt; createBoard(int rows, int cols) {
+<span class="nc" id="L98">    List&lt;List&lt;Cell&gt;&gt; board = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L99" title="All 2 branches missed.">    for (int i = 0; i &lt; rows; i++) {</span>
+<span class="nc" id="L100">      board.add(new ArrayList&lt;&gt;());</span>
+<span class="nc bnc" id="L101" title="All 2 branches missed.">      for (int j = 0; j &lt; cols; j++) {</span>
+<span class="nc" id="L102">        board.get(i).add(new BasicCell());</span>
+<span class="nc bnc" id="L103" title="All 2 branches missed.">        if (j == 0) {</span>
+          //Every cell on the left side starts with 1 red pawn.
+<span class="nc" id="L105">          board.get(i).get(j).addPawns(1);</span>
+<span class="nc" id="L106">          board.get(i).get(j).setPlayerColor(PlayerColor.RED);</span>
+        }
+<span class="nc bnc" id="L108" title="All 2 branches missed.">        if (j == cols - 1) {</span>
+          //Every cell on the right side starts with 1 blue pawn.
+<span class="nc" id="L110">          board.get(i).get(j).addPawns(1);</span>
+<span class="nc" id="L111">          board.get(i).get(j).setPlayerColor(PlayerColor.BLUE);</span>
+        }
+      }
+    }
+<span class="nc" id="L115">    return board;</span>
+  }
+
+  @Override
+  public PlayerColor getPlayer() {
+<span class="nc" id="L120">    return current;</span>
+  }
+
+  @Override
+  public void switchPlayer() {
+<span class="nc bnc" id="L125" title="All 2 branches missed.">    if (!isGameOn) {</span>
+<span class="nc" id="L126">      throw new IllegalStateException(&quot;Game is not on.&quot;);</span>
+    }
+    //After every turn, switchPlayer() is enacted, which is why it calls calcPoints().
+<span class="nc" id="L129">    calcPoints();</span>
+<span class="nc bnc" id="L130" title="All 2 branches missed.">    if (current.equals(PlayerColor.RED)) {</span>
+<span class="nc" id="L131">      current = PlayerColor.BLUE;</span>
+    } else {
+<span class="nc" id="L133">      current = PlayerColor.RED;</span>
+    }
+<span class="nc" id="L135">  }</span>
+
+  @Override
+  public boolean placeCard(String name, int row, int col) {
+<span class="nc bnc" id="L139" title="All 2 branches missed.">    if (!isGameOn) {</span>
+<span class="nc" id="L140">      throw new IllegalStateException(&quot;Game is not on.&quot;);</span>
+    }
+<span class="nc bnc" id="L142" title="All 2 branches missed.">    if (isMoveLegal(name, row, col)) {</span>
+<span class="nc bnc" id="L143" title="All 2 branches missed.">      if (current.equals(PlayerColor.RED)) {</span>
+<span class="nc bnc" id="L144" title="All 2 branches missed.">        for (Card card : redDrawn) {</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">          if (card.getName().equalsIgnoreCase(name)) {</span>
+<span class="nc" id="L146">            passes = 0;</span>
+<span class="nc" id="L147">            gameBoard.get(row).get(col).placeCard(card);</span>
+<span class="nc" id="L148">            card.cardPlace(row, col);</span>
+<span class="nc" id="L149">            setInfluence(row - 2, col - 2, card);</span>
+<span class="nc" id="L150">            redDrawn.remove(card);</span>
+<span class="nc bnc" id="L151" title="All 2 branches missed.">            if (!redDeck.isEmpty()) {</span>
+<span class="nc" id="L152">              redDrawn.add(redDeck.removeFirst());</span>
+            }
+<span class="nc" id="L154">            switchPlayer();</span>
+<span class="nc" id="L155">            return true;</span>
+          }
+<span class="nc" id="L157">        }</span>
+        //Checks through blue deck if blue player's turn
+      } else {
+<span class="nc bnc" id="L160" title="All 2 branches missed.">        for (Card card : blueDrawn) {</span>
+<span class="nc bnc" id="L161" title="All 2 branches missed.">          if (card.getName().equalsIgnoreCase(name)) {</span>
+<span class="nc" id="L162">            passes = 0;</span>
+<span class="nc" id="L163">            gameBoard.get(row).get(col).placeCard(card);</span>
+<span class="nc" id="L164">            card.cardPlace(row, col);</span>
+<span class="nc" id="L165">            setInfluence(row - 2, col - 2, card);</span>
+<span class="nc" id="L166">            blueDrawn.remove(card);</span>
+<span class="nc bnc" id="L167" title="All 2 branches missed.">            if (!blueDeck.isEmpty()) {</span>
+<span class="nc" id="L168">              blueDrawn.add(blueDeck.removeFirst());</span>
+            }
+<span class="nc" id="L170">            switchPlayer();</span>
+<span class="nc" id="L171">            return true;</span>
+          }
+<span class="nc" id="L173">        }</span>
+      }
+    }
+    //Method was too long so abstracted rest into playCard().
+<span class="nc" id="L177">    return false;</span>
+  }
+
+  @Override
+  public void setInfluence(int row, int col, Card card) {
+    //Checks through every cell in card's influence grid for influence.
+<span class="nc bnc" id="L183" title="All 2 branches missed.">    for (int i = row; i &lt; row + 5; i++) {</span>
+<span class="nc bnc" id="L184" title="All 2 branches missed.">      for (int j = col; j &lt; col + 5; j++) {</span>
+<span class="nc bnc" id="L185" title="All 8 branches missed.">        if (i &gt;= 0 &amp;&amp; i &lt; gameBoard.size() &amp;&amp; j &gt;= 0 &amp;&amp; j &lt; gameBoard.get(i).size()) {</span>
+<span class="nc bnc" id="L186" title="All 2 branches missed.">          if (card.hasInfluence(i, j)) {</span>
+<span class="nc bnc" id="L187" title="All 2 branches missed.">            if (gameBoard.get(i).get(j).getPlayerColor() == current) {</span>
+              //If card does have influence on the cell with the same color, a pawn is added.
+<span class="nc" id="L189">              gameBoard.get(i).get(j).addPawns(1);</span>
+<span class="nc bnc" id="L190" title="All 2 branches missed.">            } else if (gameBoard.get(i).get(j).getPlayerColor() == null) {</span>
+              //If card does have influence on the cell with no color,
+              // a pawn is added and the color is set to the card's color.
+<span class="nc" id="L193">              gameBoard.get(i).get(j).setPlayerColor(current);</span>
+<span class="nc" id="L194">              gameBoard.get(i).get(j).addPawns(1);</span>
+            } else {
+              //If card does have influence on the cell with a different color,
+              // the cell is set to the card's color.
+<span class="nc" id="L198">              gameBoard.get(i).get(j).setPlayerColor(current);</span>
+            }
+
+
+          }
+        }
+      }
+    }
+<span class="nc" id="L206">  }</span>
+
+  @Override
+  public void pass() {
+<span class="nc bnc" id="L210" title="All 2 branches missed.">    if (!isGameOn) {</span>
+<span class="nc" id="L211">      throw new IllegalStateException(&quot;Game is not on.&quot;);</span>
+    }
+<span class="nc" id="L213">    passes++;</span>
+<span class="nc bnc" id="L214" title="All 2 branches missed.">    if (passes &gt;= 2) {</span>
+      //Game ends if more than two passes are played in a row.
+<span class="nc" id="L216">      isGameOn = false;</span>
+    } else {
+<span class="nc" id="L218">      switchPlayer();</span>
+    }
+
+<span class="nc" id="L221">  }</span>
+
+  @Override
+  public List&lt;List&lt;Cell&gt;&gt; getBoard() {
+<span class="nc" id="L225">    return gameBoard;</span>
+  }
+
+  @Override
+  public List&lt;Card&gt; getBlueDrawnCards() {
+<span class="nc" id="L230">    return blueDrawn;</span>
+  }
+
+  @Override
+  public List&lt;Card&gt; getRedDrawnCards() {
+<span class="nc" id="L235">    return redDrawn;</span>
+  }
+
+  @Override
+  public boolean isGameOver() {
+<span class="nc bnc" id="L240" title="All 2 branches missed.">    if (passes &gt;= 2) {</span>
+<span class="nc" id="L241">      isGameOn = false;</span>
+<span class="nc" id="L242">      return true;</span>
+    }
+    //Checks if any card in either player's hand can be played.
+<span class="nc bnc" id="L245" title="All 2 branches missed.">    for (int i = 0; i &lt; gameBoard.size(); i++) {</span>
+<span class="nc bnc" id="L246" title="All 2 branches missed.">      for (int j = 0; j &lt; gameBoard.get(i).size(); j++) {</span>
+<span class="nc bnc" id="L247" title="All 2 branches missed.">        if (!gameBoard.get(i).get(j).hasCard()) {</span>
+<span class="nc bnc" id="L248" title="All 2 branches missed.">          for (Card card : redDrawn) {</span>
+<span class="nc bnc" id="L249" title="All 2 branches missed.">            if (card.getCost() &lt;= gameBoard.get(i).get(j).getPawns()) {</span>
+<span class="nc" id="L250">              isGameOn = true;</span>
+<span class="nc" id="L251">              return false;</span>
+            }
+<span class="nc" id="L253">          }</span>
+<span class="nc bnc" id="L254" title="All 2 branches missed.">          for (Card card : blueDrawn) {</span>
+<span class="nc bnc" id="L255" title="All 2 branches missed.">            if (card.getCost() &lt;= gameBoard.get(i).get(j).getPawns()) {</span>
+<span class="nc" id="L256">              isGameOn = true;</span>
+<span class="nc" id="L257">              return false;</span>
+            }
+<span class="nc" id="L259">          }</span>
+        }
+      }
+    }
+    //If no cards can be played:
+<span class="nc" id="L264">    isGameOn = false;</span>
+<span class="nc" id="L265">    return true;</span>
+  }
+
+  @Override
+  public List&lt;Integer&gt; getRedPoints() {
+<span class="nc" id="L270">    return redPoints;</span>
+  }
+
+  @Override
+  public List&lt;Integer&gt; getBluePoints() {
+<span class="nc" id="L275">    return bluePoints;</span>
+  }
+
+  @Override
+  public List&lt;Integer&gt; currentPoints() {
+<span class="nc" id="L280">    int red = 0;</span>
+<span class="nc" id="L281">    int blue = 0;</span>
+<span class="nc bnc" id="L282" title="All 2 branches missed.">    for (int i = 0; i &lt; gameBoard.size(); i++) {</span>
+      //Only get the points for a row if you had more points in that row.
+<span class="nc bnc" id="L284" title="All 2 branches missed.">      if (redPoints.get(i) &gt; bluePoints.get(i)) {</span>
+<span class="nc" id="L285">        red += redPoints.get(i);</span>
+<span class="nc bnc" id="L286" title="All 2 branches missed.">      } else if (redPoints.get(i) &lt; bluePoints.get(i)) {</span>
+<span class="nc" id="L287">        blue += bluePoints.get(i);</span>
+      }
+    }
+<span class="nc" id="L290">    List&lt;Integer&gt; points = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L291">    points.add(red);</span>
+<span class="nc" id="L292">    points.add(blue);</span>
+<span class="nc" id="L293">    return points;</span>
+  }
+
+  /**
+   * Runs every turn to calculate the current points of each character.
+   */
+  public void calcPoints() {
+    //Is run after every turn, so most clear last turn's points.
+<span class="nc" id="L301">    redPoints.clear();</span>
+<span class="nc" id="L302">    bluePoints.clear();</span>
+<span class="nc bnc" id="L303" title="All 2 branches missed.">    for (int i = 0; i &lt; gameBoard.size(); i++) {</span>
+<span class="nc" id="L304">      int red = 0;</span>
+<span class="nc" id="L305">      int blue = 0;</span>
+<span class="nc bnc" id="L306" title="All 2 branches missed.">      for (int j = 0; j &lt; gameBoard.get(i).size(); j++) {</span>
+<span class="nc bnc" id="L307" title="All 2 branches missed.">        if (getBoard().get(i).get(j).hasCard()) {</span>
+          //If there are cards, adds up value of each one for each color
+<span class="nc bnc" id="L309" title="All 2 branches missed.">          if (gameBoard.get(i).get(j).getPlayerColor() == PlayerColor.RED) {</span>
+<span class="nc" id="L310">            red += gameBoard.get(i).get(j).getCard().getValue();</span>
+          } else {
+<span class="nc" id="L312">            blue += gameBoard.get(i).get(j).getCard().getValue();</span>
+          }
+        }
+      }
+<span class="nc" id="L316">      redPoints.add(red);</span>
+<span class="nc" id="L317">      bluePoints.add(blue);</span>
+    }
+<span class="nc" id="L319">  }</span>
+
+  @Override
+  public boolean isMoveLegal(String name, int row, int col) {
+    //Checks for invalid inputs.
+<span class="nc bnc" id="L324" title="All 4 branches missed.">    if (row &lt; 0 || row &gt;= gameBoard.size()) {</span>
+<span class="nc" id="L325">      return false;</span>
+    }
+<span class="nc bnc" id="L327" title="All 4 branches missed.">    if (col &lt; 0 || col &gt;= gameBoard.get(row).size()) {</span>
+<span class="nc" id="L328">      return false;</span>
+    }
+<span class="nc bnc" id="L330" title="All 2 branches missed.">    if (gameBoard.get(row).get(col).hasCard()) {</span>
+<span class="nc" id="L331">      return false;</span>
+    }
+<span class="nc bnc" id="L333" title="All 2 branches missed.">    if (current.equals(PlayerColor.RED)) {</span>
+<span class="nc bnc" id="L334" title="All 2 branches missed.">      for (Card card : redDrawn) {</span>
+<span class="nc bnc" id="L335" title="All 2 branches missed.">        if (card.getName().equalsIgnoreCase(name)) {</span>
+<span class="nc bnc" id="L336" title="All 2 branches missed.">          if (card.getColor().equals(gameBoard.get(row).get(col).getPlayerColor())) {</span>
+<span class="nc bnc" id="L337" title="All 2 branches missed.">            if (gameBoard.get(row).get(col).getPawns() &gt;= card.getCost()) {</span>
+<span class="nc" id="L338">              return true;</span>
+            }
+          }
+        }
+<span class="nc" id="L342">      }</span>
+      //Checks through blue deck if blue player's turn
+    } else {
+<span class="nc bnc" id="L345" title="All 2 branches missed.">      for (Card card : blueDrawn) {</span>
+<span class="nc bnc" id="L346" title="All 2 branches missed.">        if (card.getName().equalsIgnoreCase(name)) {</span>
+<span class="nc bnc" id="L347" title="All 2 branches missed.">          if (card.getColor().equals(gameBoard.get(row).get(col).getPlayerColor())) {</span>
+<span class="nc bnc" id="L348" title="All 2 branches missed.">            if (gameBoard.get(row).get(col).getPawns() &gt;= card.getCost()) {</span>
+<span class="nc" id="L349">              return true;</span>
+            }
+          }
+        }
+<span class="nc" id="L353">      }</span>
+    }
+    //If no card can be placed, returns false.
+<span class="nc" id="L356">    return false;</span>
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

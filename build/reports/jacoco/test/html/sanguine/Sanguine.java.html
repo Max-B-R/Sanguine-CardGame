@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Sanguine.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-alina_group</a> &gt; <a href="index.source.html" class="el_package">sanguine</a> &gt; <span class="el_source">Sanguine.java</span></div><h1>Sanguine.java</h1><pre class="source lang-java linenums">package sanguine;
+
+import java.io.IOException;
+import sanguine.controller.SanguineController;
+import sanguine.controller.SanguineFinalController;
+
+/**
+ * The main class of Sanguine that starts the entire game and initializes everything else.
+ */
+<span class="nc" id="L10">public final class Sanguine {</span>
+  /**
+   * Main method of Sanguine which starts a game of Sanguine based on the arguments passed in.
+   *
+   * @param args A String of arguments which should be in the following format: the number of board
+   *             rows, the number of board columns, red deck name, blue deck name, red deck
+   *             description, and the blue deck description.
+   * @throws IOException If one is caught when the game is played in SanguineTextualController.
+   */
+
+  public static void main(String[] args) throws IOException {
+    //Checks for invalid arguments.
+<span class="nc bnc" id="L22" title="All 2 branches missed.">    if (args.length == 0) {</span>
+<span class="nc" id="L23">      throw new IllegalArgumentException(&quot;need to specify decks used.&quot;);</span>
+    }
+<span class="nc bnc" id="L25" title="All 2 branches missed.">    if (args.length &gt; 6) {</span>
+<span class="nc" id="L26">      throw new IllegalArgumentException(&quot;Too many arguments.&quot;);</span>
+    }
+<span class="nc" id="L28">    SanguineController gameController = new SanguineFinalController(args);</span>
+<span class="nc" id="L29">    gameController.playGame();</span>
+<span class="nc" id="L30">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

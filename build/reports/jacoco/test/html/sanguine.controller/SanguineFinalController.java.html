@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SanguineFinalController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-alina_group</a> &gt; <a href="index.source.html" class="el_package">sanguine.controller</a> &gt; <span class="el_source">SanguineFinalController.java</span></div><h1>SanguineFinalController.java</h1><pre class="source lang-java linenums">package sanguine.controller;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import sanguine.model.BasicCard;
+import sanguine.model.BasicSanguine;
+import sanguine.model.Card;
+import sanguine.model.DeckBuilder;
+import sanguine.model.PlayerColor;
+import sanguine.model.SanguineModel;
+
+/**
+ * Implements a Sanguine controller to create a basic overarching controller that creates
+ * two smaller controllers, one for each player.
+ */
+public class SanguineFinalController implements SanguineController {
+  private final String[] args;
+
+  /**
+   * Constructs an instance of a SanguineFinalController.
+   *
+   * @param args the arguments passed into main that are used to start a game.
+   */
+<span class="nc" id="L26">  public SanguineFinalController(String[] args) {</span>
+<span class="nc" id="L27">    this.args = args;</span>
+<span class="nc" id="L28">  }</span>
+
+  @Override
+  public void playGame() throws IllegalArgumentException, IOException {
+<span class="nc" id="L32">    SanguineModel model = readModel(args);</span>
+<span class="nc" id="L33">    SanguineController redController = new SanguinePlayerController(</span>
+            args[4], PlayerColor.RED, model);
+<span class="nc" id="L35">    SanguineController blueController = new SanguinePlayerController(</span>
+            args[5], PlayerColor.BLUE, model);
+<span class="nc bnc" id="L37" title="All 2 branches missed.">    while (!model.isGameOver()) {</span>
+<span class="nc" id="L38">      System.out.println(&quot;Red Turn&quot;);</span>
+<span class="nc bnc" id="L39" title="All 2 branches missed.">      while (model.getPlayer().equals(PlayerColor.RED)) {</span>
+<span class="nc" id="L40">        redController.playGame();</span>
+      }
+<span class="nc" id="L42">      System.out.println(&quot;Blue Turn&quot;);</span>
+<span class="nc bnc" id="L43" title="All 2 branches missed.">      while (model.getPlayer().equals(PlayerColor.BLUE)) {</span>
+<span class="nc" id="L44">        blueController.playGame();</span>
+      }
+    }
+<span class="nc" id="L47">  }</span>
+
+  /**
+   * Reads the parameters passed into the main class to create a model of the game.
+   *
+   * @param args arguments passed into main class.
+   * @return a Model for the game.
+   * @throws IOException if any of the parameters are invalid.
+   */
+  public SanguineModel readModel(String[] args) throws IOException {
+<span class="nc" id="L57">    int gameRows = Integer.parseInt(args[0]);</span>
+<span class="nc" id="L58">    int gameCols = Integer.parseInt(args[1]);</span>
+    //reads deck name
+<span class="nc" id="L60">    String redDeckName = args[2];</span>
+<span class="nc" id="L61">    String blueDeckName = args[3];</span>
+<span class="nc" id="L62">    List&lt;Card&gt; redDeck = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L63">    List&lt;Card&gt; blueDeck = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L64">    List&lt;Card&gt; tempDeck = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L65">    String path = &quot;docs&quot; + File.separator + redDeckName;</span>
+    try {
+      //Uses deck builder to build the red deck.
+<span class="nc" id="L68">      redDeck = DeckBuilder.buildDeck(path);</span>
+<span class="nc bnc" id="L69" title="All 2 branches missed.">      if (redDeck.isEmpty()) {</span>
+<span class="nc" id="L70">        throw new IllegalStateException(&quot;red Deck invalid.&quot;);</span>
+      }
+<span class="nc bnc" id="L72" title="All 2 branches missed.">      if (redDeck.size() != gameRows * gameCols) {</span>
+<span class="nc" id="L73">        throw new IllegalStateException(&quot;Red deck too small or big&quot;);</span>
+      }
+<span class="nc bnc" id="L75" title="All 2 branches missed.">      for (Card card : redDeck) {</span>
+<span class="nc bnc" id="L76" title="All 2 branches missed.">        if (card == null) {</span>
+<span class="nc" id="L77">          throw new IllegalStateException(&quot;Card invalid.&quot;);</span>
+        }
+<span class="nc" id="L79">      }</span>
+<span class="nc" id="L80">    } catch (IOException e) {</span>
+<span class="nc" id="L81">      throw new IOException(e);</span>
+<span class="nc" id="L82">    }</span>
+<span class="nc" id="L83">    path = &quot;docs&quot; + File.separator + blueDeckName;</span>
+    try {
+      //Uses deck builder to build the blue deck.
+<span class="nc" id="L86">      tempDeck = DeckBuilder.buildDeck(path);</span>
+<span class="nc bnc" id="L87" title="All 2 branches missed.">      if (tempDeck.isEmpty()) {</span>
+<span class="nc" id="L88">        throw new IllegalStateException(&quot;Blue deck invalid.&quot;);</span>
+      }
+<span class="nc bnc" id="L90" title="All 2 branches missed.">      if (tempDeck.size() != gameRows * gameCols) {</span>
+<span class="nc" id="L91">        throw new IllegalStateException(&quot;Blue deck too small or big&quot;);</span>
+      }
+<span class="nc bnc" id="L93" title="All 2 branches missed.">      for (Card card : tempDeck) {</span>
+<span class="nc bnc" id="L94" title="All 2 branches missed.">        if (card == null) {</span>
+<span class="nc" id="L95">          throw new IllegalStateException(&quot;Card invalid.&quot;);</span>
+        }
+        //Builds a blue deck based on the redDeck.
+<span class="nc" id="L98">        blueDeck.add(new BasicCard(card.getName(),</span>
+<span class="nc" id="L99">                card.getCost(), card.getValue(), card.toBlue(), PlayerColor.BLUE));</span>
+<span class="nc" id="L100">      }</span>
+<span class="nc" id="L101">    } catch (IOException e) {</span>
+<span class="nc" id="L102">      throw new IOException(e);</span>
+<span class="nc" id="L103">    }</span>
+    //Initializes model and a controller to play the game.
+<span class="nc" id="L105">    return new BasicSanguine(redDeck, blueDeck,</span>
+            gameRows, gameCols, 5, false);
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

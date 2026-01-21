@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AbstractAiPlayer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-alina_group</a> &gt; <a href="index.source.html" class="el_package">sanguine.model</a> &gt; <span class="el_source">AbstractAiPlayer.java</span></div><h1>AbstractAiPlayer.java</h1><pre class="source lang-java linenums">package sanguine.model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Implements the interface AIPlayer to get a new AIPlayer.
+ * Called at the start of one of the controllers.
+ */
+public abstract class AbstractAiPlayer implements PlayerActions {
+  private final ReadOnlySanguineModel model;
+  private List&lt;Card&gt; drawnCards;
+
+  /**
+   * Initializes an instance of Player1. Reads the model given.
+   *
+   * @param model a ReadOnly version of the current game,
+   *              so that the AI can't change anything.
+   */
+<span class="nc" id="L20">  public AbstractAiPlayer(ReadOnlySanguineModel model) {</span>
+<span class="nc" id="L21">    this.model = model;</span>
+<span class="nc bnc" id="L22" title="All 2 branches missed.">    if (PlayerColor.RED.equals(model.getPlayer())) {</span>
+<span class="nc" id="L23">      drawnCards = model.getRedDrawnCards();</span>
+<span class="nc bnc" id="L24" title="All 2 branches missed.">    } else if (PlayerColor.BLUE.equals(model.getPlayer())) {</span>
+<span class="nc" id="L25">      drawnCards = model.getBlueDrawnCards();</span>
+    }
+<span class="nc" id="L27">  }</span>
+
+  @Override
+  public Humanity getHumanity() {
+<span class="nc" id="L31">    return Humanity.AI;</span>
+  }
+
+  @Override
+  public String[] strategyDecider() {
+<span class="nc" id="L36">    return new String[0];</span>
+  }
+
+  /**
+   * Plays the topmost, leftmost move possible.
+   *
+   * @return the entire move in String format, to be split up later.
+   */
+  protected String strategyOne() {
+<span class="nc bnc" id="L45" title="All 2 branches missed.">    for (Card card : drawnCards) {</span>
+<span class="nc bnc" id="L46" title="All 2 branches missed.">      for (int i = 0; i &lt; model.getBoard().size(); i++) {</span>
+<span class="nc bnc" id="L47" title="All 2 branches missed.">        for (int j = 0; j &lt; model.getBoard().get(i).size(); j++) {</span>
+<span class="nc bnc" id="L48" title="All 2 branches missed.">          if (model.isMoveLegal(card.getName(), i, j)) {</span>
+<span class="nc" id="L49">            return &quot;place &quot; + card.getName() + &quot; &quot; + i + &quot; &quot; + j;</span>
+          }
+        }
+      }
+<span class="nc" id="L53">    }</span>
+<span class="nc" id="L54">    return &quot;pass&quot;;</span>
+  }
+
+  /**
+   * Plays the first move that will add enough points to win over a row.
+   *
+   * @return the entire move in String format, to be split up later.
+   */
+  protected String strategyTwo() {
+<span class="nc bnc" id="L63" title="All 2 branches missed.">    for (Card card : drawnCards) {</span>
+<span class="nc bnc" id="L64" title="All 2 branches missed.">      for (int i = 0; i &lt; model.getBoard().size(); i++) {</span>
+<span class="nc bnc" id="L65" title="All 2 branches missed.">        for (int j = 0; j &lt; model.getBoard().get(i).size(); j++) {</span>
+<span class="nc bnc" id="L66" title="All 2 branches missed.">          if (model.isMoveLegal(card.getName(), i, j)) {</span>
+<span class="nc bnc" id="L67" title="All 2 branches missed.">            if (model.getPlayer().equals(PlayerColor.RED)) {</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">              if (model.getRedPoints().get(i) &lt; model.getBluePoints().get(i)) {</span>
+<span class="nc bnc" id="L69" title="All 2 branches missed.">                if (model.getRedPoints().get(i) + card.getValue() &gt; model.getBluePoints().get(i)) {</span>
+<span class="nc" id="L70">                  System.out.println(&quot;Strategy 2&quot;);</span>
+<span class="nc" id="L71">                  return &quot;place &quot; + card.getName() + &quot; &quot; + i + &quot; &quot; + j;</span>
+                }
+              }
+            } else {
+<span class="nc bnc" id="L75" title="All 2 branches missed.">              if (model.getRedPoints().get(i) &gt; model.getBluePoints().get(i)) {</span>
+<span class="nc bnc" id="L76" title="All 2 branches missed.">                if (model.getBluePoints().get(i) + card.getValue() &gt; model.getRedPoints().get(i)) {</span>
+<span class="nc" id="L77">                  System.out.println(&quot;Strategy 2&quot;);</span>
+<span class="nc" id="L78">                  return &quot;place &quot; + card.getName() + &quot; &quot; + i + &quot; &quot; + j;</span>
+                }
+              }
+            }
+          }
+        }
+      }
+<span class="nc" id="L85">    }</span>
+<span class="nc" id="L86">    System.out.println(&quot;Strategy 1&quot;);</span>
+<span class="nc" id="L87">    return strategyOne();</span>
+  }
+
+  /**
+   * Plays the move that will change the most influence in the board
+   * from your opponent's color to your color.
+   *
+   * @return the entire move in String format, to be split up later.
+   */
+  protected String strategyThree() {
+<span class="nc" id="L97">    int max = 0;</span>
+<span class="nc" id="L98">    String best = &quot;&quot;;</span>
+<span class="nc bnc" id="L99" title="All 2 branches missed.">    for (Card card : drawnCards) {</span>
+<span class="nc bnc" id="L100" title="All 2 branches missed.">      for (int i = 0; i &lt; model.getBoard().size(); i++) {</span>
+<span class="nc bnc" id="L101" title="All 2 branches missed.">        for (int j = 0; j &lt; model.getBoard().get(i).size(); j++) {</span>
+<span class="nc bnc" id="L102" title="All 2 branches missed.">          if (model.isMoveLegal(card.getName(), i, j)) {</span>
+<span class="nc" id="L103">            card.cardPlace(i, j);</span>
+<span class="nc" id="L104">            int influence = 0;</span>
+<span class="nc bnc" id="L105" title="All 2 branches missed.">            for (int x = 0; x &lt; model.getBoard().size(); x++) {</span>
+<span class="nc bnc" id="L106" title="All 2 branches missed.">              for (int y = 0; y &lt; model.getBoard().get(x).size(); y++) {</span>
+<span class="nc bnc" id="L107" title="All 2 branches missed.">                if (card.hasInfluence(x, y)) {</span>
+<span class="nc bnc" id="L108" title="All 2 branches missed.">                  if (model.getBoard().get(x).get(y).getPlayerColor() != null</span>
+<span class="nc bnc" id="L109" title="All 2 branches missed.">                          &amp;&amp; !model.getBoard().get(x).get(y).getPlayerColor().equals(</span>
+<span class="nc" id="L110">                          model.getPlayer())) {</span>
+<span class="nc" id="L111">                    influence++;</span>
+                  }
+                }
+              }
+            }
+<span class="nc bnc" id="L116" title="All 2 branches missed.">            if (influence &gt; max) {</span>
+<span class="nc" id="L117">              max = influence;</span>
+<span class="nc" id="L118">              best = &quot;place &quot; + card.getName() + &quot; &quot; + i + &quot; &quot; + j;</span>
+            }
+          }
+        }
+      }
+<span class="nc" id="L123">    }</span>
+<span class="nc bnc" id="L124" title="All 2 branches missed.">    if (max &gt; 0) {</span>
+<span class="nc" id="L125">      return best;</span>
+    }
+<span class="nc" id="L127">    return &quot;pass&quot;;</span>
+  }
+
+  /**
+   * Looks through all rows to find the closest one in points that you are still winning.
+   * Finds a move that will take all of your opponent's influence from that row,
+   * thus stopping them from stealing the row from you.
+   *
+   * @return the entire move in String format, to be split up later.
+   */
+  protected String strategyFour() {
+<span class="nc" id="L138">    int min = Integer.MAX_VALUE;</span>
+<span class="nc" id="L139">    int index = -1;</span>
+<span class="nc bnc" id="L140" title="All 2 branches missed.">    for (int i = 0; i &lt; model.getBoard().size(); i++) {</span>
+<span class="nc bnc" id="L141" title="All 2 branches missed.">      if (model.getRedPoints().get(i) &gt; model.getBluePoints().get(i)) {</span>
+<span class="nc bnc" id="L142" title="All 2 branches missed.">        if (model.getPlayer().equals(PlayerColor.RED)) {</span>
+<span class="nc bnc" id="L143" title="All 2 branches missed.">          for (Cell cell : model.getBoard().get(i)) {</span>
+<span class="nc bnc" id="L144" title="All 4 branches missed.">            if (!cell.hasCard() &amp;&amp; cell.getPlayerColor() != null</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">                    &amp;&amp; cell.getPlayerColor().equals(model.getPlayer())) {</span>
+<span class="nc bnc" id="L146" title="All 2 branches missed.">              if (model.getRedPoints().get(i) - model.getBluePoints().get(i) &lt; min) {</span>
+<span class="nc" id="L147">                min = model.getRedPoints().get(i) - model.getBluePoints().get(i);</span>
+<span class="nc" id="L148">                index = i;</span>
+              }
+            }
+<span class="nc" id="L151">          }</span>
+        }
+      } else {
+<span class="nc bnc" id="L154" title="All 2 branches missed.">        if (model.getPlayer().equals(PlayerColor.BLUE)) {</span>
+<span class="nc bnc" id="L155" title="All 2 branches missed.">          for (Cell cell : model.getBoard().get(i)) {</span>
+<span class="nc bnc" id="L156" title="All 4 branches missed.">            if (!cell.hasCard() &amp;&amp; cell.getPlayerColor() != null</span>
+<span class="nc bnc" id="L157" title="All 2 branches missed.">                    &amp;&amp; cell.getPlayerColor().equals(model.getPlayer())) {</span>
+<span class="nc bnc" id="L158" title="All 2 branches missed.">              if (model.getBluePoints().get(i) - model.getRedPoints().get(i) &lt; min) {</span>
+<span class="nc" id="L159">                min = model.getBluePoints().get(i) - model.getRedPoints().get(i);</span>
+<span class="nc" id="L160">                index = i;</span>
+              }
+            }
+<span class="nc" id="L163">          }</span>
+        }
+      }
+    }
+<span class="nc bnc" id="L167" title="All 2 branches missed.">    if (index == -1) {</span>
+<span class="nc" id="L168">      return &quot;pass&quot;;</span>
+    }
+<span class="nc" id="L170">    List&lt;Integer&gt; oppo = new ArrayList&lt;Integer&gt;();</span>
+<span class="nc" id="L171">    int cellIndex = -1;</span>
+<span class="nc bnc" id="L172" title="All 2 branches missed.">    for (Cell cell : model.getBoard().get(index)) {</span>
+<span class="nc" id="L173">      cellIndex++;</span>
+<span class="nc bnc" id="L174" title="All 4 branches missed.">      if (!cell.hasCard() &amp;&amp; cell.getPlayerColor() != null</span>
+<span class="nc bnc" id="L175" title="All 2 branches missed.">              &amp;&amp; !cell.getPlayerColor().equals(model.getPlayer())) {</span>
+<span class="nc" id="L176">        oppo.add(cellIndex);</span>
+      }
+<span class="nc" id="L178">    }</span>
+<span class="nc" id="L179">    int influenceTracker = 0;</span>
+<span class="nc bnc" id="L180" title="All 2 branches missed.">    for (Card card : drawnCards) {</span>
+<span class="nc bnc" id="L181" title="All 2 branches missed.">      for (int i = 0; i &lt; oppo.size(); i++) {</span>
+<span class="nc bnc" id="L182" title="All 2 branches missed.">        if (card.hasInfluence(index, oppo.get(i))) {</span>
+<span class="nc" id="L183">          influenceTracker++;</span>
+        }
+      }
+<span class="nc bnc" id="L186" title="All 2 branches missed.">      if (influenceTracker == oppo.size()) {</span>
+<span class="nc" id="L187">        int cellNumber = -1;</span>
+<span class="nc bnc" id="L188" title="All 2 branches missed.">        for (Cell cell : model.getBoard().get(index)) {</span>
+<span class="nc" id="L189">          cellNumber++;</span>
+<span class="nc bnc" id="L190" title="All 2 branches missed.">          if (model.isMoveLegal(card.getName(), index, cellNumber)) {</span>
+<span class="nc" id="L191">            return &quot;place &quot; + card.getName() + &quot; &quot; + index + &quot; &quot; + cellNumber;</span>
+          }
+<span class="nc" id="L193">        }</span>
+      }
+<span class="nc" id="L195">    }</span>
+<span class="nc" id="L196">    return &quot;pass&quot;;</span>
+  }
+
+  protected List&lt;Card&gt; getDrawnCards() {
+<span class="nc" id="L200">    return drawnCards;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

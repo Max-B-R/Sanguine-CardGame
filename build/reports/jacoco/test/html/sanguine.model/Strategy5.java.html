@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Strategy5.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-alina_group</a> &gt; <a href="index.source.html" class="el_package">sanguine.model</a> &gt; <span class="el_source">Strategy5.java</span></div><h1>Strategy5.java</h1><pre class="source lang-java linenums">package sanguine.model;
+
+import java.util.Arrays;
+
+/**
+ * Represents an AI that only performs strategy five.
+ */
+public class Strategy5 extends AbstractAiPlayer {
+  private final ReadOnlySanguineModel model;
+
+  /**
+   * Initializes an instance of Strategy5. It combines all 4 of the previous strategies.
+   *
+   * @param model a ReadOnly version of the current game,
+   *              so that the AI can't change anything.
+   */
+  public Strategy5(ReadOnlySanguineModel model) {
+<span class="nc" id="L18">    super(model);</span>
+<span class="nc" id="L19">    this.model = model;</span>
+
+<span class="nc" id="L21">  }</span>
+
+  /**
+   * Combines all four strategies to decide what move to play based on the board at the time.
+   *
+   * @return the entire move in String[] format.
+   */
+  @Override
+  public String[] strategyDecider() {
+    //Always starts with strategy 4.
+    // If opponent's influence is equal to or
+    // more than half the remaining board, goes to strat 3.
+    // If both strategies don't work, returns strat 2.
+    // If strat 2 passes, use strat 1.
+
+<span class="nc bnc" id="L36" title="All 2 branches missed.">    if (!strategyFour().equals(&quot;pass&quot;)) {</span>
+<span class="nc" id="L37">      System.out.println(&quot;Strategy 4&quot;);</span>
+<span class="nc" id="L38">      System.out.println(strategyFour());</span>
+<span class="nc" id="L39">      return strategyFour().split(&quot; &quot;);</span>
+    }
+<span class="nc" id="L41">    int oppoInfluence = 0;</span>
+<span class="nc" id="L42">    int empty = 0;</span>
+<span class="nc bnc" id="L43" title="All 2 branches missed.">    for (int i = 0; i &lt; model.getBoard().size(); i++) {</span>
+<span class="nc bnc" id="L44" title="All 2 branches missed.">      for (Cell cell : model.getBoard().get(i)) {</span>
+<span class="nc bnc" id="L45" title="All 4 branches missed.">        if (!cell.hasCard() &amp;&amp; cell.getPlayerColor() != null) {</span>
+<span class="nc" id="L46">          empty++;</span>
+<span class="nc bnc" id="L47" title="All 2 branches missed.">          if (!cell.getPlayerColor().equals(model.getPlayer())) {</span>
+<span class="nc" id="L48">            oppoInfluence++;</span>
+          }
+        }
+<span class="nc" id="L51">      }</span>
+    }
+<span class="nc bnc" id="L53" title="All 2 branches missed.">    if (oppoInfluence &gt; empty / 2) {</span>
+<span class="nc bnc" id="L54" title="All 2 branches missed.">      if (!strategyThree().equals(&quot;pass&quot;)) {</span>
+<span class="nc" id="L55">        System.out.println(&quot;Strategy 3&quot;);</span>
+<span class="nc" id="L56">        return strategyThree().split(&quot; &quot;);</span>
+      }
+    }
+<span class="nc" id="L59">    String[] move = strategyTwo().split(&quot; &quot;);</span>
+<span class="nc" id="L60">    System.out.println(Arrays.toString(move));</span>
+<span class="nc" id="L61">    return move;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
